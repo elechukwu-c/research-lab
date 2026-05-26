@@ -1,6 +1,14 @@
-Rough drafting, first time trying to apply my protocol mental model extraction.
+Recon Notes — Pass 1
 
-i purposely did not refine this after full first draft, for i want to reflect on them, when i get back.
+Raw extraction notes.
+
+Rough drafting, first attempt applying my protocol mental model extraction.
+
+These notes are intentionally unrefined and contain evolving assumptions, unknowns, observations, and early hypotheses while learning and applying protocol mental model analysis.
+
+Some interpretations may be incomplete, inferred, or later corrected as understanding improves.
+
+This document reflects raw research thinking rather than finalized protocol claims. Refinement continues through upgraded versions (v1, v2, ...).
 
 Aave Recon Notes - Pass 1
 
@@ -13,7 +21,8 @@ Core users
 
 Early mechanism 
   - Liquidity supply
-  - Overcollateralized or Undercollateralized 
+  - Overcollateralized lending.
+Need to understand how protocol handles undercollateralized states during liquidation failure.
 
 Important repo regions
   - Techpaper
@@ -79,7 +88,7 @@ Where value moves
  2: `function supply`       deals with `executeSupply`
  3: also found a `deposit function` but was depreciated.
 
- sit: found a function called `mintToTreasure` which i believe it's where assets sit, `treasury`
+ sit: suspected `treasury custody` initially, later realized this may represent protocol fee flow rather than `reserve liquidity`.
 
  transform: inside `liquidation function` i saw `collateral asset and debt asset`, so i infer the assets transform into this 2.
 
@@ -183,10 +192,10 @@ Who can mutate critical state?
 
 There are some functions i came across that i suspect are Authority functions inside `pool.sol`
 
-due to lack of documentation, i can't infer much from all this functions, however like their naes, they have the privilage of making changes to what they are responsible for.
+due to lack of documentation, i can't infer much from all this functions, however like their names, they have the privilage of making changes to what they are responsible for.
 
-1: `function onlyBridge` privilage, what it can change, as function responsible for bridge approvals, 
-2: `function getRivision`
-3: `function _onlyPoolAdmin`
-4: `function _onlyPoolConfiguration`
+1: `function onlyBridge` found role-gated paths `_onlyBridge`
+need to map which bridge actors obtain this authority and who assigns it. 
+2: `function _onlyPoolAdmin`
+3: `function _onlyPoolConfiguration`
                
